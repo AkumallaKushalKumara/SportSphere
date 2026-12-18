@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSphere - Sports Events & Ticket Booking</title>
+
+    <style>
+  
+/* =================================
+   SPORTSPHERE - PREMIUM DESIGN
+================================= */
+
+:root {
+    --gold: #e4bd45;
+    --gold-light: #f5d778;
+    --black: #080808;
+    --dark: #111111;
+    --card: #191919;
+    --white: #ffffff;
+    --grey: #b8b8b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+}
+
+/* HEADER */
+
+header {
+    background: rgba(8,8,8,0.97);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    border-bottom: 1px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.login-btn {
+    background: var(--gold);
+    color: black !important;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.94),
+            rgba(0,0,0,0.60),
+            rgba(0,0,0,0.25)
+        ),
+        url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: slideUp 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero p {
+    color: #eeeeee;
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 5px;
+    font-weight: 800;
+    margin: 5px 10px 5px 0;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #e4bd4560;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    color: var(--gold);
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: var(--grey);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* SPORTS SECTION */
+
+#sports {
+    background: #0d0d0d;
+}
+
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.sport-card {
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.sport-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px #e4bd4520;
+}
+
+.sport-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.sport-card:hover img {
+    transform: scale(1.08);
+}
+
+.sport-card h3 {
+    color: var(--gold);
+    font-size: 21px;
+    padding: 18px 10px 8px;
+}
+
+.sport-card a {
+    display: inline-block;
+    margin: 10px 0 22px;
+    padding: 11px 23px;
+    background: var(--gold);
+    color: black;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.sport-card a:hover {
+    background: white;
+}
+
+/* LIVE MATCHES */
+
+.live-section {
+    background: #141414;
+}
+
+.live-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.live-card {
+    background: linear-gradient(145deg, #222, #111);
+    border: 1px solid #393939;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.live-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px #000;
+}
+
+.live-card h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.live-card p {
+    color: #ccc;
+    margin: 13px 0;
+    line-height: 1.5;
+}
+
+.live-status {
+    color: #00e78a;
+    font-weight: bold;
+}
+
+.live-score {
+    font-size: 25px;
+    font-weight: 900;
+    margin-top: 20px;
+    color: white;
+}
+
+/* EVENTS SECTION */
+
+.events-section {
+    background: #0b0b0b;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.event-card {
+    background: #191919;
+    border: 1px solid #353535;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px #e4bd4520;
+}
+
+.event-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.event-card:hover img {
+    transform: scale(1.04);
+}
+
+.event-info {
+    padding: 25px;
+}
+
+.event-info h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.event-info p {
+    color: #ccc;
+    margin: 13px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.event-btn {
+    display: inline-block;
+    margin-top: 18px;
+    background: var(--gold);
+    color: black;
+    padding: 13px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.event-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ABOUT SECTION */
+
+#about {
+    background: #141414;
+}
+
+.about {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.about p {
+    color: #ccc;
+    font-size: 17px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    border-top: 2px solid var(--gold);
+    padding: 40px 7%;
+    text-align: center;
+}
+
+footer p {
+    color: #aaa;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+footer span {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1000px) {
+    .sports-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+
+    .sports-grid,
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+}
+
+@media(max-width: 480px) {
+    .sports-grid,
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .main-btn {
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SPORT<span>SPHERE</span></div>
+
+    <nav>
+        <a href="#live-matches">Live Matches</a>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#sports">Sports</a>
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+
+        {% if session.get('email') %}
+
+            {% if session.get('role') == 'user' %}
+                <a href="{{ url_for('account') }}">My Account</a>
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+            {% elif session.get('role') == 'sponsor' %}
+                <a href="{{ url_for('sponsor_dashboard') }}">Sponsor Dashboard</a>
+            {% endif %}
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="login-btn">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>
+            EXPERIENCE THE
+            <span>SPORTS WORLD</span>
+        </h1>
+
+        <p>
+            Welcome to SportSphere. Discover exciting sports events,
+            explore your favourite games and book your tickets
+            through one platform.
+        </p>
+
+        <a href="#sports" class="main-btn">EXPLORE SPORTS</a>
+        <a href="#events" class="main-btn">VIEW EVENTS</a>
+
+    </div>
+</section>
+
+
+<!-- SPORTS SECTION -->
+
+<section id="sports">
+
+    <div class="section-title">
+        <h2>EXPLORE SPORTS</h2>
+        <p>Choose your favourite sport and discover its events.</p>
+    </div>
+
+    <div class="sports-grid">
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da" alt="Cricket">
+            <h3>Cricket</h3>
+            <a href="{{ url_for('sport', sport_name='Cricket') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018" alt="Football">
+            <h3>Football</h3>
+            <a href="{{ url_for('sport', sport_name='Football') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea" alt="Badminton">
+            <h3>Badminton</h3>
+            <a href="{{ url_for('sport', sport_name='Badminton') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0" alt="Tennis">
+            <h3>Tennis</h3>
+            <a href="{{ url_for('sport', sport_name='Tennis') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc" alt="Basketball">
+            <h3>Basketball</h3>
+            <a href="{{ url_for('sport', sport_name='Basketball') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1" alt="Volleyball">
+            <h3>Volleyball</h3>
+            <a href="{{ url_for('sport', sport_name='Volleyball') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1580748141549-71748dbe0f5b" alt="Hockey">
+            <h3>Hockey</h3>
+            <a href="{{ url_for('sport', sport_name='Hockey') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf" alt="Kabaddi">
+            <h3>Kabaddi</h3>
+            <a href="{{ url_for('sport', sport_name='Kabaddi') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211" alt="Athletics">
+            <h3>Athletics</h3>
+            <a href="{{ url_for('sport', sport_name='Athletics') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461" alt="Chess">
+            <h3>Chess</h3>
+            <a href="{{ url_for('sport', sport_name='Chess') }}">EXPLORE</a>
+        </div>
+
+        <div class="sport-card">
+            <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b" alt="Golf">
+            <h3>Golf</h3>
+            <a href="{{ url_for('sport', sport_name='Golf') }}">EXPLORE</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- LIVE MATCHES SECTION -->
+
+<section class="live-section" id="live-matches">
+
+    <div class="section-title">
+        <h2>🔴 LIVE MATCHES</h2>
+        <p>Follow sports matches and check their current status.</p>
+    </div>
+
+    <div class="live-grid">
+
+        {% for match in matches %}
+
+        <div class="live-card">
+
+            <h3>{{ match.name }}</h3>
+
+            <p><strong>Sport:</strong> {{ match.sport }}</p>
+
+            <p><strong>Date:</strong> {{ match.date }}</p>
+
+            <p><strong>Venue:</strong> {{ match.venue }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="live-status">{{ match.status }}</span>
+            </p>
+
+            <div class="live-score">
+                {{ match.score }}
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="live-card">
+            <h3>No Live Matches</h3>
+            <p>Currently no matches are available.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<!-- EVENTS SECTION -->
+
+<section class="events-section" id="events">
+
+    <div class="section-title">
+        <h2>FEATURED EVENTS</h2>
+        <p>Explore upcoming sports events on SportSphere.</p>
+    </div>
+
+    <div class="events-grid">
+
+        {% for event in events %}
+
+        <div class="event-card">
+
+            <img src="{{ event.image }}" alt="{{ event.name }}">
+
+            <div class="event-info">
+
+                <h3>{{ event.name }}</h3>
+
+                <p><strong>Sport:</strong> {{ event.sport }}</p>
+                <p><strong>Date:</strong> {{ event.date }}</p>
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+                <p><strong>Ticket Price:</strong> ₹{{ event.price }}</p>
+
+                <a class="event-btn"
+                   href="{{ url_for('event_details', event_name=event.name) }}">
+                    VIEW DETAILS
+                </a>
+
+            </div>
+        </div>
+
+        {% else %}
+
+        <p>No events available currently.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>ABOUT SPORTSPHERE</h2>
+    </div>
+
+    <div class="about">
+
+        <p>
+            SportSphere is a sports event management and ticket booking
+            platform designed to bring sports fans, event organisers
+            and sponsors together.
+
+            Users can explore different sports, view upcoming events
+            and book tickets. Sponsors can register and manage their
+            sponsorship accounts, while administrators manage users,
+            sponsors and bookings.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 <span>SportSphere</span>.
+        All Rights Reserved.
+    </p>
+    <p>Sports Event Management & Ticket Booking Platform</p>
+</footer>
+
+</body>
+</html>

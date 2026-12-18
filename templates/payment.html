@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSphere - Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101010;
+            color: white;
+        }
+
+        nav {
+            background: #181818;
+            padding: 22px 7%;
+            border-bottom: 1px solid #d4af37;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 65px auto;
+            padding: 30px;
+            background: #202020;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            background: #181818;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .details p {
+            margin: 13px 0;
+            color: #ddd;
+        }
+
+        .total {
+            color: #d4af37 !important;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            background: #101010;
+            color: white;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background: #f0ca50;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #d4af37;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SPORT<span>SPHERE</span></div>
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<div class="container">
+
+    <h1>PAYMENT DETAILS</h1>
+
+    <div class="details">
+
+        <p>
+            <strong>Event:</strong>
+            {{ event.name }}
+        </p>
+
+        <p>
+            <strong>Sport:</strong>
+            {{ event.sport }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ event.date }}
+        </p>
+
+        <p>
+            <strong>Tickets:</strong>
+            {{ tickets }}
+        </p>
+
+        <p class="total">
+            Total Amount: ₹{{ total_amount }}
+        </p>
+
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('payment', event_name=event.name) }}">
+
+        <input type="hidden"
+               name="tickets"
+               value="{{ tickets }}">
+
+        <label for="payment_method">
+            Select Payment Method
+        </label>
+
+        <select name="payment_method"
+                id="payment_method"
+                required>
+
+            <option value="UPI Demo">UPI Demo</option>
+            <option value="Card Demo">Card Demo</option>
+            <option value="Pay at Venue">Pay at Venue</option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            CONFIRM DEMO PAYMENT
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

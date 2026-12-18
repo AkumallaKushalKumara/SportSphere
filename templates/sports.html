@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportSphere - All Sports</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+nav {
+    padding: 22px 7%;
+    background: #181818;
+    border-bottom: 1px solid #d4af37;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d4af37;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #d4af37;
+    transform: translateY(-5px);
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #d4af37;
+    margin-bottom: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #d4af37;
+    color: black;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SPORT<span>SPHERE</span></div>
+    <div>
+        <a href="/">Home</a>
+        <a href="{{ url_for('account') }}">My Account</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>EXPLORE ALL SPORTS</h1>
+
+    <p class="subtitle">
+        Choose your favourite sport and explore events.
+    </p>
+
+    <div class="grid">
+
+        {% set icons = {
+            'Cricket':'🏏',
+            'Football':'⚽',
+            'Badminton':'🏸',
+            'Tennis':'🎾',
+            'Basketball':'🏀',
+            'Volleyball':'🏐',
+            'Hockey':'🏑',
+            'Kabaddi':'🤼',
+            'Athletics':'🏃',
+            'Chess':'♟️',
+            'Golf':'⛳'
+        } %}
+
+        {% for sport in sports %}
+
+        <div class="card">
+
+            <div class="emoji">{{ icons[sport] }}</div>
+
+            <h2>{{ sport }}</h2>
+
+            <a class="btn"
+               href="{{ url_for('sport_details', sport_name=sport) }}">
+                EXPLORE EVENTS
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

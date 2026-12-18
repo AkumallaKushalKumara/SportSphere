@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportSphere - My Bookings</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#101010;color:white;min-height:100vh;padding:35px 20px}
+header{text-align:center;margin:20px 0 35px}
+.logo{font-size:32px;font-weight:bold}.logo span{color:#d4af37}
+header p{color:#aaa;margin-top:10px}
+.container{max-width:900px;margin:auto;background:#202020;border:1px solid #d4af37;border-radius:12px;padding:30px}
+h2{text-align:center;color:#d4af37;margin-bottom:25px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:16px;text-align:center;border-bottom:1px solid #444}
+th{background:#d4af37;color:#111}
+td{color:#eee}
+.status{color:#7CFC98}
+.empty{text-align:center;color:#bbb;padding:35px}
+.back{display:block;width:200px;margin:30px auto 0;padding:13px;text-align:center;background:#d4af37;color:#111;text-decoration:none;font-weight:bold;border-radius:6px}
+@media(max-width:600px){.container{padding:12px;overflow-x:auto}th,td{padding:10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">SPORT<span>SPHERE</span></div>
+    <p>Your Sports. Your Events. Your Bookings.</p>
+</header>
+
+<div class="container">
+    <h2>MY BOOKINGS</h2>
+
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Event Name</th>
+                <th>Tickets</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>#{{ booking.booking_id }}</td>
+                <td>{{ booking.event_name }}</td>
+                <td>{{ booking.tickets }}</td>
+                <td class="status">Confirmed</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">
+        <h3>No Bookings Yet!</h3>
+        <p>You have not booked any sports events.</p>
+    </div>
+    {% endif %}
+
+    <a class="back" href="{{ url_for('home') }}">BACK TO HOME</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSphere - Sponsor Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: white;
+        }
+
+        header {
+            background: #111;
+            border-bottom: 2px solid #d4af37;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: #d4af37;
+            color: black;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        h1, h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .profile {
+            background: #181818;
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .event-card {
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .event-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .event-info {
+            padding: 20px;
+        }
+
+        .event-info h3 {
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .event-info p {
+            margin: 8px 0;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .amount {
+            color: #d4af37 !important;
+            font-weight: bold;
+            font-size: 18px !important;
+            margin-top: 15px !important;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f1cf58;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #252525;
+            border-left: 4px solid #d4af37;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #181818;
+        }
+
+        th {
+            background: #d4af37;
+            color: black;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .status {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: #181818;
+            padding: 20px;
+            border-radius: 8px;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SportSphere</div>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <h1>Sponsor Dashboard</h1>
+
+    <div class="profile">
+        <h2>My Sponsor Account</h2>
+        <p><strong>Name:</strong> {{ user.full_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> Sponsor</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <h2>Available Sports Events</h2>
+
+    <div class="events">
+
+        {% for event in events %}
+
+        <div class="event-card">
+
+            <img
+                src="{{ event.image }}"
+                alt="{{ event.sport }} event"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x300/181818/d4af37?text=SportSphere+Event';"
+            >
+
+            <div class="event-info">
+
+                <h3>{{ event.name }}</h3>
+
+                <p><strong>Sport:</strong> {{ event.sport }}</p>
+
+                <p><strong>Date:</strong> {{ event.date }}</p>
+
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+
+                <p class="amount">
+                    Sponsorship Amount: ₹{{ event.price }}
+                </p>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('submit_sponsorship_request', event_name=event.name) }}"
+                >
+                    <button type="submit">
+                        Request Sponsorship
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>My Sponsorship Requests</h2>
+
+    {% if requests %}
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for req in requests %}
+
+                <tr>
+                    <td>{{ req.event_name }}</td>
+                    <td>₹{{ req.amount }}</td>
+                    <td class="status">{{ req.status }}</td>
+                    <td>{{ req.created_at }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        You have not submitted any sponsorship requests yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

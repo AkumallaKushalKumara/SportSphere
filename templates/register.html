@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSphere - Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #202020;
+            padding: 35px;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(212,175,55,0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 18px 0 8px;
+            color: #d4af37;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            color: #d4af37;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background: #111;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #d4af37;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f0cf55;
+        }
+
+        .message {
+            padding: 12px;
+            margin-top: 15px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #401b1b;
+            color: #ff7777;
+        }
+
+        .success {
+            background: #17351a;
+            color: #6ee78a;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            color: #aaa;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            color: #999;
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        SPORT<span>SPHERE</span>
+    </div>
+
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+        Join SportSphere - One Platform, Every Sport
+    </p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label for="full_name">Full Name</label>
+        <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="role">Choose Account Type</label>
+
+        <select id="role" name="role" required>
+            <option value="user">User - Book Sports Tickets</option>
+            <option value="sponsor">Sponsor - Sponsor Sports Events</option>
+        </select>
+
+        <p class="note">
+            Sponsor accounts require Admin approval before login.
+        </p>
+
+        <label for="company" id="companyLabel" style="display:none;">
+            Company Name
+        </label>
+
+        <input
+            type="text"
+            id="company"
+            name="company"
+            placeholder="Enter your company name"
+            style="display:none;"
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="6"
+            required
+        >
+
+        <label for="confirm_password">Confirm Password</label>
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Re-enter your password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit">CREATE ACCOUNT</button>
+
+    </form>
+
+    {% if error %}
+        <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    {% if message %}
+        <div class="message success">{{ message }}</div>
+    {% endif %}
+
+    <div class="links">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+
+        <br>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+    const roleSelect = document.getElementById("role");
+    const companyInput = document.getElementById("company");
+    const companyLabel = document.getElementById("companyLabel");
+
+    function updateCompanyField() {
+        const isSponsor = roleSelect.value === "sponsor";
+
+        companyInput.style.display = isSponsor ? "block" : "none";
+        companyLabel.style.display = isSponsor ? "block" : "none";
+
+        companyInput.required = isSponsor;
+    }
+
+    roleSelect.addEventListener("change", updateCompanyField);
+    updateCompanyField();
+</script>
+
+</body>
+</html>

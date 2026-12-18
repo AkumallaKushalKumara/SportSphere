@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSphere - Live Matches</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+        }
+
+        header {
+            background: #111;
+            padding: 20px 40px;
+            border-bottom: 2px solid gold;
+        }
+
+        header h1 {
+            color: gold;
+        }
+
+        .container {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            color: gold;
+            margin-bottom: 25px;
+        }
+
+        .match-card {
+            background: #171717;
+            border: 1px solid #333;
+            border-left: 4px solid gold;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .match-card h3 {
+            color: gold;
+            margin-bottom: 15px;
+        }
+
+        .match-card p {
+            margin: 10px 0;
+            color: #ddd;
+        }
+
+        .status {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: gold;
+            color: black;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #e5b800;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SportSphere ⚽</h1>
+</header>
+
+<div class="container">
+
+    <h2>🏆 Live Matches Center</h2>
+
+    {% if matches %}
+
+        {% for match in matches %}
+
+        <div class="match-card">
+            <h3>{{ match.name }}</h3>
+
+            <p><strong>Sport:</strong> {{ match.sport }}</p>
+
+            <p><strong>Date:</strong> {{ match.date }}</p>
+
+            <p><strong>Venue:</strong> {{ match.venue }}</p>
+
+            <p><strong>Status:</strong>
+                <span class="status">{{ match.status }}</span>
+            </p>
+
+            <p><strong>Score:</strong> {{ match.score }}</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="match-card">
+            <h3>No Matches Available</h3>
+            <p>Currently there are no matches to display.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="back-btn">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
